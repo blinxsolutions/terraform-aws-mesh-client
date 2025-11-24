@@ -253,3 +253,19 @@ variable "fetch_message_chunk_lambda_memory_size" {
   default = 128
   description = "memory size for the fetch message chunk lambda, if you are receiving large messages you may want to increase this"
 }
+variable "fetch_message_lambda_memory_size" {
+  type        = number
+  default     = 128
+  description = "Memory size (in MiB) for the fetch message Lambda. Increase if large files are expected."
+}
+
+variable "send_message_lambda_memory_size" {
+  type        = number
+  default     = 128
+  description = "Memory size (in MiB) for the send message Lambda"
+}
+variable "fetch_message_chunk_lambda_memory_size" {
+  type    = number
+  default = 128
+  description = "memory size for the fetch message chunk lambda, if you are receiving large messages you may want to increase this"
+}
