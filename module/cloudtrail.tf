@@ -24,7 +24,7 @@ resource "aws_cloudtrail" "s3logs" {
 }
 
 resource "aws_cloudwatch_log_group" "mesh_cloudtrail" {
-  name              = "/aws/cloudtrail/mesh-s3-logs"
+  name              = "/aws/cloudtrail/${local.name}-mesh-s3-logs"
   retention_in_days = var.cloudtrail_cloudwatch_log_retention_in_days
   kms_key_id        = aws_kms_key.mesh.arn
   lifecycle {
@@ -35,8 +35,8 @@ resource "aws_cloudwatch_log_group" "mesh_cloudtrail" {
 }
 
 resource "aws_iam_role" "mesh_cloudtrail_to_cloudwatch_role" {
-  name               = "cloudtrail-cloudwatch-mesh-role"
-  description        = "cloudtrail-cloudwatch-mesh-role"
+  name               = "cloudtrail-cloudwatch-${local.name}-mesh-role"
+  description        = "cloudtrail-cloudwatch-${local.name}-mesh-role"
   assume_role_policy = data.aws_iam_policy_document.role_assume.json
 }
 
@@ -46,8 +46,8 @@ resource "aws_iam_role_policy_attachment" "policy_attachment" {
 }
 
 resource "aws_iam_policy" "mesh_cloudtrail_cloudwatch_policy" {
-  name        = "mesh-cloudtrail-cloudwatch-policy"
-  description = "mesh-cloudtrail-cloudwatch-policy"
+  name        = "${local.name}-mesh-cloudtrail-cloudwatch-policy"
+  description = "${local.name}-mesh-cloudtrail-cloudwatch-policy"
   policy      = data.aws_iam_policy_document.mesh_cloudtrail_policy.json
 }
 
